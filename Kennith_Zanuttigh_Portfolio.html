@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kennith Zanuttigh — Virtual Assistant &amp; Customer Support Professional</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root{
+  --navy-deep:   #0B1F2E;
+  --navy-panel:  #14304A;
+  --navy-line:   #24506F;
+  --paper:       #EFE9DC;
+  --paper-dim:   #C9C2AF;
+  --brass:       #C98A3B;
+  --brass-bright:#E3A85C;
+  --teal:        #5C9C93;
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  background:var(--navy-deep);
+  color:var(--paper);
+  font-family:var(--font-body);
+  line-height:1.6;
+}
+
+/* faint chart-grid texture on the dark sections */
+.chart-grid{
+  background-image:
+    linear-gradient(var(--navy-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--navy-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: -1px -1px;
+  opacity:0.16;
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+
+a{ color:inherit; }
+
+.wrap{
+  max-width:920px;
+  margin:0 auto;
+  padding:0 32px;
+  position:relative;
+}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;
+  overflow:hidden;
+  padding:88px 0 72px;
+  border-bottom:1px solid var(--navy-line);
+}
+.hero .eyebrow{
+  font-family:var(--font-mono);
+  font-size:12.5px;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--brass-bright);
+  margin:0 0 18px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.hero .eyebrow::before{
+  content:"";
+  width:26px;
+  height:1px;
+  background:var(--brass-bright);
+  display:inline-block;
+}
+.hero h1{
+  font-family:var(--font-display);
+  font-optical-sizing:auto;
+  font-weight:600;
+  font-size:clamp(40px, 6vw, 68px);
+  line-height:1.02;
+  margin:0 0 20px;
+  color:var(--paper);
+  letter-spacing:-0.01em;
+}
+.hero .role-line{
+  font-size:18px;
+  color:var(--paper-dim);
+  margin:0 0 34px;
+  max-width:560px;
+}
+.hero .role-line strong{ color:var(--brass-bright); font-weight:500; }
+
+.hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:28px;
+  font-family:var(--font-mono);
+  font-size:13px;
+  color:var(--paper-dim);
+}
+.hero-meta a{ text-decoration:none; border-bottom:1px solid transparent; transition:border-color .15s; }
+.hero-meta a:hover{ border-color:var(--brass-bright); color:var(--brass-bright); }
+.hero-meta .dot{ color:var(--teal); margin-right:6px; }
+
+.hero-cta{
+  margin-top:40px;
+  display:inline-flex;
+  gap:14px;
+}
+.btn{
+  font-family:var(--font-mono);
+  font-size:13px;
+  letter-spacing:0.04em;
+  text-decoration:none;
+  padding:13px 22px;
+  border-radius:2px;
+  display:inline-block;
+  transition:transform .15s, background .15s, color .15s;
+}
+.btn-primary{
+  background:var(--brass);
+  color:var(--navy-deep);
+  font-weight:600;
+}
+.btn-primary:hover{ background:var(--brass-bright); transform:translateY(-1px); }
+.btn-ghost{
+  border:1px solid var(--navy-line);
+  color:var(--paper-dim);
+}
+.btn-ghost:hover{ border-color:var(--brass-bright); color:var(--brass-bright); }
+
+/* ---------- SECTION LABELS ---------- */
+.section{ padding:76px 0; position:relative; }
+.section + .section{ border-top:1px solid var(--navy-line); }
+.section-head{
+  display:flex;
+  align-items:baseline;
+  gap:16px;
+  margin-bottom:42px;
+}
+.section-num{
+  font-family:var(--font-mono);
+  font-size:13px;
+  color:var(--teal);
+}
+.section-title{
+  font-family:var(--font-display);
+  font-size:30px;
+  font-weight:600;
+  margin:0;
+  color:var(--paper);
+}
+
+/* ---------- PROFILE ---------- */
+.profile p{
+  font-size:17px;
+  color:var(--paper-dim);
+  max-width:680px;
+  margin:0;
+}
+.profile p strong{ color:var(--paper); font-weight:500; }
+
+/* ---------- SKILLS ---------- */
+.skill-groups{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:1px;
+  background:var(--navy-line);
+  border:1px solid var(--navy-line);
+}
+.skill-group{
+  background:var(--navy-panel);
+  padding:26px 24px;
+}
+.skill-group h3{
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--brass-bright);
+  margin:0 0 16px;
+}
+.skill-group ul{
+  list-style:none;
+  margin:0; padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+.skill-group li{
+  font-size:14.5px;
+  color:var(--paper-dim);
+  padding-left:14px;
+  position:relative;
+}
+.skill-group li::before{
+  content:"—";
+  position:absolute;
+  left:0;
+  color:var(--teal);
+}
+
+/* ---------- LOG / EXPERIENCE (signature element) ---------- */
+.log{ position:relative; }
+.log::before{
+  content:"";
+  position:absolute;
+  left:96px;
+  top:6px;
+  bottom:6px;
+  width:1px;
+  background:var(--navy-line);
+}
+.log-entry{
+  position:relative;
+  display:grid;
+  grid-template-columns:96px 1fr;
+  gap:0 28px;
+  padding-bottom:46px;
+}
+.log-entry:last-child{ padding-bottom:0; }
+.log-date{
+  font-family:var(--font-mono);
+  font-size:12px;
+  color:var(--teal);
+  text-align:right;
+  padding-top:4px;
+  position:relative;
+}
+.log-date::after{
+  content:"";
+  position:absolute;
+  right:-4.5px;
+  top:8px;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--brass);
+  border:2px solid var(--navy-deep);
+}
+.log-body{ padding-left:8px; }
+.log-role{
+  font-family:var(--font-display);
+  font-size:21px;
+  font-weight:600;
+  color:var(--paper);
+  margin:0 0 3px;
+}
+.log-org{
+  font-family:var(--font-mono);
+  font-size:12.5px;
+  color:var(--paper-dim);
+  margin:0 0 14px;
+  letter-spacing:0.02em;
+}
+.log-body ul{
+  margin:0; padding:0;
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.log-body li{
+  font-size:14.5px;
+  color:var(--paper-dim);
+  padding-left:16px;
+  position:relative;
+}
+.log-body li::before{
+  content:"·";
+  position:absolute;
+  left:0;
+  color:var(--brass-bright);
+  font-size:18px;
+  line-height:1;
+  top:-2px;
+}
+
+/* ---------- EDUCATION ---------- */
+.edu-card{
+  border:1px solid var(--navy-line);
+  padding:28px 30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:16px;
+  background:var(--navy-panel);
+}
+.edu-card .degree{
+  font-family:var(--font-display);
+  font-size:20px;
+  font-weight:600;
+  margin:0 0 6px;
+}
+.edu-card .school{
+  font-size:14.5px;
+  color:var(--paper-dim);
+  margin:0;
+}
+.edu-card .years{
+  font-family:var(--font-mono);
+  font-size:13px;
+  color:var(--teal);
+  border:1px solid var(--navy-line);
+  padding:6px 14px;
+}
+
+/* ---------- FOOTER / CONTACT ---------- */
+.footer{
+  padding:70px 0 60px;
+  text-align:center;
+}
+.footer h2{
+  font-family:var(--font-display);
+  font-size:clamp(28px, 4vw, 40px);
+  font-weight:600;
+  margin:0 0 16px;
+}
+.footer p{
+  color:var(--paper-dim);
+  margin:0 0 32px;
+  font-size:15.5px;
+}
+.footer .hero-cta{ justify-content:center; display:flex; }
+.footer .hero-meta{ justify-content:center; margin-top:36px; }
+
+::selection{ background:var(--brass); color:var(--navy-deep); }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:720px){
+  .wrap{ padding:0 20px; }
+  .skill-groups{ grid-template-columns:1fr; }
+  .log::before{ left:56px; }
+  .log-entry{ grid-template-columns:56px 1fr; }
+  .log-date{ font-size:10.5px; }
+  .hero{ padding:64px 0 52px; }
+  .section{ padding:56px 0; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *{ transition:none !important; }
+}
+
+/* focus visibility */
+a:focus-visible, .btn:focus-visible{
+  outline:2px solid var(--brass-bright);
+  outline-offset:3px;
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="chart-grid"></div>
+  <div class="wrap">
+    <p class="eyebrow">San Pedro, Laguna, Philippines</p>
+    <h1>Kennith<br>Zanuttigh</h1>
+    <p class="role-line">Virtual Assistant and Customer Support Professional — <strong>6+ years</strong> keeping accounts, tickets, and records running smoothly for teams that work remotely.</p>
+
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="mailto:kzanuttigh1@gmail.com">Get in touch</a>
+      <a class="btn btn-ghost" href="#log">See work history</a>
+    </div>
+
+    <div class="hero-meta" style="margin-top:40px;">
+      <a href="mailto:kzanuttigh1@gmail.com"><span class="dot">✉</span>kzanuttigh1@gmail.com</a>
+      <a href="tel:+639682908245"><span class="dot">☎</span>+63 968 290 8245</a>
+      <span><span class="dot">■</span>San Pedro, Laguna, PH</span>
+    </div>
+  </div>
+</header>
+
+<section class="section profile">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Profile</h2>
+    </div>
+    <p>I'm a <strong>detail-oriented virtual assistant</strong> with a background that spans chat and phone support, technical troubleshooting, data entry, administrative support, and due-diligence research. Over six years I've managed large datasets, kept records accurate, resolved customer concerns under pressure, and supported day-to-day operations for teams I've never met in person — because remote work runs on trust and consistency.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Skills</h2>
+    </div>
+    <div class="skill-groups">
+      <div class="skill-group">
+        <h3>Support &amp; Service</h3>
+        <ul>
+          <li>Customer Service</li>
+          <li>Technical Support</li>
+          <li>Lead Generation</li>
+          <li>Remote Collaboration</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Data &amp; Research</h3>
+        <ul>
+          <li>Data Entry &amp; Validation</li>
+          <li>Data Analysis</li>
+          <li>Due Diligence Research</li>
+          <li>Documentation &amp; Reporting</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Tools &amp; Systems</h3>
+        <ul>
+          <li>CRM Management</li>
+          <li>Google Workspace</li>
+          <li>Microsoft Office Suite</li>
+          <li>Administrative Support</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section log" id="log">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Work History</h2>
+    </div>
+
+    <div class="log-entry">
+      <div class="log-date">2024 —<br>2025</div>
+      <div class="log-body">
+        <p class="log-role">Chat Support</p>
+        <p class="log-org">IGG Philippines Corp. · Mar 2024 – May 2025</p>
+        <ul>
+          <li>Assisted customers with account-related inquiries through chat, email, and phone support</li>
+          <li>Resolved login, account access, password reset, and account verification concerns</li>
+          <li>Investigated customer-reported issues and provided timely resolutions, escalating when necessary</li>
+          <li>Maintained accurate customer records using CRM systems</li>
+          <li>Educated customers on account security and best practices</li>
+          <li>Held customer satisfaction and service-level targets while handling high-volume interactions</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="log-entry">
+      <div class="log-date">2023 —<br>2024</div>
+      <div class="log-body">
+        <p class="log-role">Customer Service Consultant</p>
+        <p class="log-org">Lufthansa Services Philippines · Jan 2023 – Jan 2024</p>
+        <ul>
+          <li>Assisted travelers with unique and special travel requirements</li>
+          <li>Managed baggage, seating, meals, pet travel, and rental requests</li>
+          <li>Prepared flight event reports and documentation</li>
+          <li>Addressed passenger concerns and ensured compliance with aviation regulations</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="log-entry">
+      <div class="log-date">2021 —<br>2022</div>
+      <div class="log-body">
+        <p class="log-role">Customer Service Representative</p>
+        <p class="log-org">IBEX Global · Dec 2021 – Dec 2022</p>
+        <ul>
+          <li>Handled high-volume inbound customer calls</li>
+          <li>Generated leads and maintained customer records</li>
+          <li>Resolved complaints and provided solutions, achieving service-level and satisfaction goals</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="log-entry">
+      <div class="log-date">2020 —<br>2021</div>
+      <div class="log-body">
+        <p class="log-role">Customer Service &amp; Technical Support Specialist</p>
+        <p class="log-org">Sykes Philippines / Foundever · Nov 2020 – Nov 2021</p>
+        <ul>
+          <li>Supported bookkeeping software users</li>
+          <li>Assisted with data migration and data-entry concerns</li>
+          <li>Resolved technical issues via phone and messaging</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="log-entry">
+      <div class="log-date">2019 —<br>2020</div>
+      <div class="log-body">
+        <p class="log-role">Data Entry Specialist / Residential Market Analyst</p>
+        <p class="log-org">Farlap &amp; Associates · Aug 2019 – Oct 2020</p>
+        <ul>
+          <li>Entered and maintained large volumes of real estate and financial data</li>
+          <li>Conducted underwriting, valuation, due diligence, and credit analysis</li>
+          <li>Verified information accuracy and corrected discrepancies</li>
+          <li>Supported portfolio risk monitoring and reporting</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="log-entry">
+      <div class="log-date">2018 —<br>2019</div>
+      <div class="log-body">
+        <p class="log-role">Customer Service Representative</p>
+        <p class="log-org">iQor Philippines · Apr 2018 – May 2019</p>
+        <ul>
+          <li>Supported T-Mobile prepaid and Rebellion accounts</li>
+          <li>Handled customer inquiries and complaint resolution</li>
+          <li>Maintained account documentation and service records</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Education</h2>
+    </div>
+    <div class="edu-card">
+      <div>
+        <p class="degree">Bachelor of Science in Marine Transportation</p>
+        <p class="school">Philippine Nautical and Technological College</p>
+      </div>
+      <div class="years">2013 – 2016</div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <h2>Let's work together.</h2>
+    <p>Available for remote virtual assistant, data entry, and customer support roles.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="mailto:kzanuttigh1@gmail.com">Email me</a>
+      <a class="btn btn-ghost" href="tel:+639682908245">Call me</a>
+    </div>
+    <div class="hero-meta">
+      <span><span class="dot">■</span>San Pedro, Laguna, Philippines</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
